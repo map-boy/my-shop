@@ -30,7 +30,7 @@ The admin opens on the **Tasks** page, which shows the daily routine below.
 - [ ] Agent program: recruit trusted people in each community
 - [ ] Repeat-customer offers and referral rewards
 - [x] Push notifications (already built: src/shared/components/PushPrompt.tsx, api/push-send.mjs, /admin/notify)
-- [ ] Personalization and recommendations (only worth it with repeat customers)
+- [x] Personalization and recommendations (only worth it with repeat customers) (272eb1f: src/shared/lib/recommend.ts, on-device hybrid recommender + MMR, tests/recommend.test.ts)
 
 ## How to read the results
 - Few visitors: a traffic problem. Post and partner more.
