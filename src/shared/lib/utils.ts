@@ -111,3 +111,15 @@ export function currencyLabel(sym: string): string {
   if (/^(FRW|RWF)$/i.test(sym)) { if (l === 'ar') return '\u0641\u0631\u0646\u0643'; if (l === 'fr') return 'RWF'; }
   return sym;
 }
+
+/** "https://www.instagram.com/karibufit/" -> "@karibufit"; anything else is returned as given. */
+export function socialHandle(url: string): string {
+  try {
+    const u = new URL(url);
+    const seg = u.pathname.split('/').filter(Boolean)[0] ?? '';
+    if (!seg) return u.hostname.replace(/^www\./, '');
+    return seg.startsWith('@') ? seg : '@' + seg;
+  } catch {
+    return url;
+  }
+}

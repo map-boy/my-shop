@@ -3,7 +3,7 @@ import Logo from '@/shared/components/Logo';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { addDoc, collection } from 'firebase/firestore';
-import { Facebook, Instagram, Twitter, Youtube, Linkedin, Mail, MapPin, Phone, Lock } from 'lucide-react';
+import { Facebook, Instagram, Twitter, Youtube, Linkedin, Mail, MapPin, Music2, Package, Phone, Lock } from 'lucide-react';
 import { db } from '@/shared/lib/firebase';
 import { useStore } from '@/app/context/StoreContext';
 import { useToast } from '@/app/context/ToastContext';
@@ -15,6 +15,7 @@ const SOCIAL_ICONS = {
   facebook: Facebook,
   instagram: Instagram,
   twitter: Twitter,
+  tiktok: Music2,
   youtube: Youtube,
   linkedin: Linkedin,
 } as const;
@@ -66,6 +67,7 @@ const Footer: React.FC = () => {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={key}
+                      title={key === 'tiktok' ? 'TikTok' : key.charAt(0).toUpperCase() + key.slice(1)}
                       className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 transition hover:border-accent hover:text-accent"
                     >
                       {Icon ? <Icon size={17} /> : key.slice(0, 1).toUpperCase()}
@@ -122,6 +124,12 @@ const Footer: React.FC = () => {
                 <li className="flex items-start gap-3">
                   <MapPin size={16} className="mt-0.5 shrink-0 text-accent" />
                   <span>{L10n(settings.contact.address)}</span>
+                </li>
+              )}
+              {settings.trust?.pickupPoint && (
+                <li className="flex items-start gap-3">
+                  <Package size={16} className="mt-0.5 shrink-0 text-accent" />
+                  <span>{t('trust.pickup')}: {settings.trust.pickupPoint}</span>
                 </li>
               )}
             </ul>

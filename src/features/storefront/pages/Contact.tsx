@@ -1,12 +1,12 @@
 // FILE: src/pages/Contact.tsx
 import React, { useState } from 'react';
 import { addDoc, collection } from 'firebase/firestore';
-import { Clock, Mail, MapPin, MessageSquare, Phone, Send } from 'lucide-react';
+import { Clock, Instagram, Mail, MapPin, MessageSquare, Music2, Package, Phone, Send } from 'lucide-react';
 import { db } from '@/shared/lib/firebase';
 import { useStore } from '@/app/context/StoreContext';
 import { useToast } from '@/app/context/ToastContext';
 import { Button, Field, Input, Textarea } from '@/shared/components/ui';
-import { errorMessage } from '@/shared/lib/utils';
+import { errorMessage, socialHandle } from '@/shared/lib/utils';
 import { useI18n } from '@/shared/lib/i18n';
 import { L10n } from '@/shared/lib/i18n';
 
@@ -46,6 +46,9 @@ const Contact: React.FC = () => {
     settings.contact.phone && { icon: Phone, label: t('contact.call'), value: settings.contact.phone, href: `tel:${settings.contact.phone}` },
     settings.contact.email && { icon: Mail, label: t('contact.email'), value: settings.contact.email, href: `mailto:${settings.contact.email}` },
     settings.contact.address && { icon: MapPin, label: t('contact.visit'), value: settings.contact.address, href: settings.contact.mapUrl },
+    settings.trust?.pickupPoint && { icon: Package, label: t('trust.pickup'), value: settings.trust.pickupPoint, href: '' },
+    settings.social.instagram && { icon: Instagram, label: 'Instagram', value: socialHandle(settings.social.instagram), href: settings.social.instagram },
+    settings.social.tiktok && { icon: Music2, label: 'TikTok', value: socialHandle(settings.social.tiktok), href: settings.social.tiktok },
     settings.contact.hours && { icon: Clock, label: t('contact.open'), value: settings.contact.hours, href: '' },
   ].filter(Boolean) as { icon: any; label: string; value: string; href: string }[];
 
