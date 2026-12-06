@@ -4,6 +4,8 @@
 type Dict = Record<string, string>;
 
 const en: Dict = {
+  'rec.forYou': 'Picked for you',
+  'rec.forYouSub': 'Based on what you looked at. Kept on this phone only.',
   'trust.promise': 'Our promise',
   'trust.cod': 'Pay on delivery in {area}',
   'trust.codHint': 'Check the item at your door, then pay cash or Mobile Money.',
@@ -20,6 +22,8 @@ const en: Dict = {
 };
 
 const fr: Dict = {
+  'rec.forYou': 'S\u00e9lectionn\u00e9 pour vous',
+  'rec.forYouSub': 'D\u2019apr\u00e8s ce que vous avez regard\u00e9. Gard\u00e9 uniquement sur ce t\u00e9l\u00e9phone.',
   'trust.promise': 'Notre promesse',
   'trust.cod': 'Paiement à la livraison à {area}',
   'trust.codHint': 'Vérifiez l’article à votre porte, puis payez en espèces ou par Mobile Money.',
@@ -36,6 +40,8 @@ const fr: Dict = {
 };
 
 const ar: Dict = {
+  'rec.forYou': '\u0627\u062e\u062a\u0631\u0646\u0627 \u0644\u0643',
+  'rec.forYouSub': '\u062d\u0633\u0628 \u0645\u0627 \u0634\u0627\u0647\u062f\u062a\u0647. \u064a\u064f\u062d\u0641\u0638 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u0647\u0627\u062a\u0641 \u0641\u0642\u0637.',
   'trust.promise': 'وعدنا',
   'trust.cod': 'الدفع عند الاستلام في {area}',
   'trust.codHint': 'افحص المنتج عند بابك، ثم ادفع نقداً أو عبر المحفظة المتنقلة.',
@@ -52,6 +58,8 @@ const ar: Dict = {
 };
 
 const rw: Dict = {
+  'rec.forYou': 'Twaguhitiyemo',
+  'rec.forYouSub': 'Bishingiye ku byo warebye. Bibikwa kuri iyi telefoni gusa.',
   'trust.promise': 'Isezerano ryacu',
   'trust.cod': 'Wishyura ubigejejweho i {area}',
   'trust.codHint': 'Banza urebe igicuruzwa ku muryango, hanyuma wishyure mu ntoki cyangwa kuri MoMo.',

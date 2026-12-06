@@ -1,6 +1,7 @@
 // FILE: src/context/CartContext.tsx
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import type { Product } from '@/shared/lib/types';
+import { recordEvent } from '@/shared/lib/recommend';
 
 export interface CartLine {
   productId: string;
@@ -56,6 +57,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [lines]);
 
   const add: CartState['add'] = (product, qty = 1, variant = '') => {
+    recordEvent(product.id, 'cart');
     setLines((prev) => {
       const key = keyOf({ productId: product.id, variant });
       const existing = prev.find((l) => keyOf(l) === key);

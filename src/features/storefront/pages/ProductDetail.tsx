@@ -20,6 +20,7 @@ import type { Product } from '@/shared/lib/types';
 import { cn, discountPercent, PLACEHOLDER_IMAGE } from '@/shared/lib/utils';
 import { useI18n } from '@/shared/lib/i18n';
 import { L10n } from '@/shared/lib/i18n';
+import { recordEvent, relatedProducts } from '@/shared/lib/recommend';
 
 const ProductDetail: React.FC = () => {
   const { slug = '' } = useParams();
@@ -75,11 +76,15 @@ const ProductDetail: React.FC = () => {
   const product = found && (found.status === 'active' || isAdmin) ? found : undefined;
   const hiddenFromShoppers = !!found && found.status !== 'active';
 
+  const productId = product?.id;
+  useEffect(() => {
+    if (productId) recordEvent(productId, 'view');
+  }, [productId]);
+
+  // Hybrid recommender (src/shared/lib/recommend.ts): similarity + this
+  // shopper's history + popularity, diversified so the shelf is not 4 clones.
   const related = useMemo(
-    () =>
-      product
-        ? liveProducts.filter((p) => p.id !== product.id && p.categoryId === product.categoryId).slice(0, 4)
-        : [],
+    () => (product ? relatedProducts(product, liveProducts, 4) : []),
     [liveProducts, product],
   );
 
@@ -286,7 +291,7 @@ const ProductDetail: React.FC = () => {
                 </div>
               </div>
               {waHref && (
-                <a href={waHref} onClickCapture={() => { if (!soldOut && !missingChoice) logAgentLead({ id: product.id, name: product.name, price: product.price, qty }); }}
+                <a href={waHref} onClickCapture={() => { if (!soldOut && !missingChoice) { logAgentLead({ id: product.id, name: product.name, price: product.price, qty }); recordEvent(product.id, 'wa'); } }}
                   target="_blank"
                   rel="noreferrer"
                   onClick={(e) => {
@@ -349,6 +354,7 @@ const ProductDetail: React.FC = () => {
           {waAskHref && (
             <a
               href={waAskHref}
+              onClickCapture={() => recordEvent(product.id, 'wa')}
               target="_blank"
               rel="noreferrer"
               className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-[#25D366] text-sm font-bold text-[#128C7E] transition hover:bg-[#25D366]/10"

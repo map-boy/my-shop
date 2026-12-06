@@ -9,6 +9,7 @@ import {
 import { Button, EmptyState } from '@/shared/components/ui';
 import { L10n } from '@/shared/lib/i18n';
 import AdsterraBanner from '@/shared/components/AdsterraBanner';
+import ForYouShelf from '@/shared/components/ForYouShelf';
 
 /**
  * The home page renders whatever sections the administrator has enabled, in the
@@ -33,6 +34,7 @@ const Home: React.FC = () => {
     <>
       <AdsterraBanner />
       {order.map((key) => sections[key] ?? null)}
+      <ForYouShelf />
 
       {!loading && liveProducts.length === 0 && (
         <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
