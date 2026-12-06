@@ -154,6 +154,13 @@ const ProductDetail: React.FC = () => {
     (variantText ? '\n' + variantText : '') +
     '\n' + productUrl + (getRef() ? '\nRef: ' + getRef() : '');
   const waHref = waNumber ? `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}` : '';
+  // Cart mode still gets a pre-filled WhatsApp message: many first-time
+  // shoppers want to talk to a person before they trust a checkout.
+  const waAskText =
+    tr('wa.question', { name: product.name, price: money(product.price) }) +
+    (variantText ? '\n' + variantText : '') +
+    '\n' + productUrl + (getRef() ? '\nRef: ' + getRef() : '');
+  const waAskHref = waNumber ? `https://wa.me/${waNumber}?text=${encodeURIComponent(waAskText)}` : '';
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
@@ -337,6 +344,18 @@ const ProductDetail: React.FC = () => {
             <Button variant="accent" size="lg" full className="mt-3" onClick={buyNow}>
               {L10n("Buy it now")}
             </Button>
+          )}
+
+          {waAskHref && (
+            <a
+              href={waAskHref}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-[#25D366] text-sm font-bold text-[#128C7E] transition hover:bg-[#25D366]/10"
+            >
+              <MessageCircle size={17} />
+              {tr('wa.ask')}
+            </a>
           )}
           </>
           )}
