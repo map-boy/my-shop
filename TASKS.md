@@ -17,7 +17,7 @@ The admin opens on the **Tasks** page, which shows the daily routine below.
 - [ ] Founder video in Kinyarwanda: who you are, where you work, what Karibu Fit is
 - [x] Pre-filled WhatsApp message on every product (42aeb86: Order on WhatsApp or Ask on WhatsApp in both modes)
 - [ ] WhatsApp Business profile: logo, description, catalog
-- [ ] Real address or pickup point, phone, Instagram and TikTok visible on the site
+- [x] Real address or pickup point, phone, Instagram and TikTok visible on the site (6162ecc: footer + Contact show address, pickup point, phone, Instagram, TikTok; the real values are typed in Store settings, see Blocked)
 
 ## Month 1: prove you are real
 - [ ] Collect 10 to 20 real customer photos or reviews (discount in return)
@@ -29,10 +29,15 @@ The admin opens on the **Tasks** page, which shows the daily routine below.
 ## Later: once people know the brand
 - [ ] Agent program: recruit trusted people in each community
 - [ ] Repeat-customer offers and referral rewards
-- [ ] Push notifications
+- [x] Push notifications (already built: src/shared/components/PushPrompt.tsx, api/push-send.mjs, /admin/notify)
 - [ ] Personalization and recommendations (only worth it with repeat customers)
 
 ## How to read the results
 - Few visitors: a traffic problem. Post and partner more.
 - Visitors but no WhatsApp clicks: a trust or offer problem. Work on week 1 and month 1.
 - Clicks but no sales: price, reply speed or delivery.
+
+## Blocked (needs the owner, not code)
+- Founder video in Kinyarwanda: the site slot is ready (5b9f844, About page; paste the link in Store settings → Trust & founder). The video itself must be recorded by the founder.
+- WhatsApp Business profile (logo, description, catalog): done inside the WhatsApp Business app on the shop phone; no API access from the repo.
+- Real address, pickup point, Instagram and TikTok links: the site shows them as soon as they are typed in Store settings → Contact / Social links / Trust & founder. The values are not in the repo.
