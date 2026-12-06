@@ -10,11 +10,13 @@ import { cn } from '@/shared/lib/utils';
 import { useI18n } from '@/shared/lib/i18n';
 import LanguageSwitcher from '@/shared/components/LanguageSwitcher';
 import { L10n } from '@/shared/lib/i18n';
+import { SHOWROOM_ENABLED } from '@/features/showroom/flag';
 
 const LINKS = [
   { get label() { return L10n("Home"); }, to: '/' },
   { get label() { return L10n("Shop"); }, to: '/shop' },
   { get label() { return L10n("Categories"); }, to: '/categories' },
+  ...(SHOWROOM_ENABLED ? [{ get label() { return 'Store view'; }, to: '/showroomfx' }, { get label() { return '3D Store'; }, to: '/showroom' }] : []),
   { get label() { return L10n("About"); }, to: '/about' },
   { get label() { return L10n("Contact"); }, to: '/contact' },
 ];

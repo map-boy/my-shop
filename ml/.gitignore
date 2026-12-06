@@ -6,3 +6,4 @@ models/
 *.tflite
 .ipynb_checkpoints/
 export/*.glb
+*.mp4

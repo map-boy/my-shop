@@ -8,7 +8,7 @@ export type LegalKind = 'privacy' | 'terms' | 'shipping-returns' | 'disclaimer' 
 interface Block { h: string; p?: string[]; ul?: string[] }
 interface Doc { title: string; intro: string; blocks: Block[] }
 
-const UPDATED = '1 October 2026';
+const UPDATED = '5 December 2026';
 
 const DOCS: Record<LegalKind, Doc> = {
   privacy: {
@@ -40,6 +40,7 @@ const DOCS: Record<LegalKind, Doc> = {
         'We do not sell your personal data. We share it only with service providers who help us run the shop: Google Firebase (database, sign-in, file storage and notifications), Vercel (website hosting), delivery partners who need your address and phone number to reach you, and independent sellers for the products they fulfil.',
       ] },
       { h: 'Advertising and cookies', p: [
+        'If you accept cookies, our homepage shows ads from Adsterra, a third-party network that may use cookies and collect your IP address, device, browser and usage information to deliver and measure ads.',
         'If we show advertising through Google AdSense, third-party vendors, including Google, use cookies to serve ads based on your previous visits to this and other websites. Google\'s use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the internet.',
         'You can opt out of personalised advertising in Google Ads Settings (https://adssettings.google.com) or through (https://www.aboutads.info). See our Cookie Policy for details.',
       ] },
@@ -161,6 +162,7 @@ const DOCS: Record<LegalKind, Doc> = {
         'Analytics: our own traffic counter records which pages are visited so we can improve the shop.',
         'Notifications: a browser token, only if you choose to allow push notifications.',
         'Fonts: the shop loads fonts from Google Fonts, which means your IP address is shared with Google when a page loads.',
+        'Adsterra ads: loaded on the homepage only if you accept cookies.',
         'Advertising: if we show Google AdSense ads, Google and its partners may set cookies to show ads based on your previous visits and to measure ads.',
       ] },
       { h: 'Your choices', ul: [

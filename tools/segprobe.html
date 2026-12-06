@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8"><body style="font-family:monospace;padding:16px;background:#fff">
+<h3>probe v4: A) main-garment only (connected part)  B) tap-point model with timeouts</h3><pre id="o">running...</pre><div id="v" style="display:flex;gap:12px;flex-wrap:wrap"></div>
+<script type="module">
+const o=document.getElementById('o'), v=document.getElementById('v'); const log=(s)=>o.textContent+='\n'+s;
+const T=(p,ms,n)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error(n+' timed out after '+ms/1000+'s')),ms))]);
+const BASE='https://firebasestorage.googleapis.com/v0/b/my-shop-84749.firebasestorage.app/o/products%2F1791141412249-gb7pe6-photo_2026-10-04_20-49-27.jpg?alt=media&token=d0ddf74c-306b-475e-ba0c-dd1e00bd8bb7';
+const load=(src)=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=()=>rej(new Error('load failed'));i.src=src;});
+const CB='background:repeating-conic-gradient(#ccc 0 25%,#fff 0 50%) 0 0/16px 16px;border:1px solid #999;width:260px';
+function show(img,alpha,mw,mh,label){
+  const c=document.createElement('canvas'); c.width=img.naturalWidth; c.height=img.naturalHeight; const g=c.getContext('2d'); g.drawImage(img,0,0);
+  const mc=document.createElement('canvas'); mc.width=mw; mc.height=mh; const mg=mc.getContext('2d'), id=mg.createImageData(mw,mh);
+  for(let i=0;i<alpha.length;i++) id.data[i*4+3]=alpha[i]?255:0; mg.putImageData(id,0,0);
+  g.globalCompositeOperation='destination-in'; g.imageSmoothingQuality='high'; g.drawImage(mc,0,0,c.width,c.height);
+  c.style.cssText=CB; const w=document.createElement('div'); w.append(label,document.createElement('br'),c); v.append(w);
+}
+try{
+  const img=await load(BASE+'&cb='+Date.now()); log('image '+img.naturalWidth+'x'+img.naturalHeight);
+  log('importing mediapipe...');
+  const {FilesetResolver,ImageSegmenter,InteractiveSegmenter}=await T(import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs'),30000,'import');
+  const files=await T(FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'),30000,'wasm');
+  log('wasm ready');
+
+  // A) multiclass clothes mask -> keep only the connected piece nearest the centre
+  try{
+    const seg=await T(ImageSegmenter.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite',delegate:'CPU'},runningMode:'IMAGE',outputCategoryMask:true,outputConfidenceMasks:false}),60000,'multiclass model');
+    const r=seg.segment(img), m=r.categoryMask, d=m.getAsUint8Array(), W=m.width, H=m.height;
+    const cloth=(i)=>d[i]===4;
+    let best=-1,bd=1e9; const cx=W*0.5, cy=H*0.55;
+    for(let i=0;i<W*H;i++){ if(!cloth(i))continue; const x=i%W,y=(i/W)|0,dd=(x-cx)**2+(y-cy)**2; if(dd<bd){bd=dd;best=i;} }
+    const keep=new Uint8Array(W*H), st=[best]; keep[best]=1; let n=0;
+    while(st.length){ const i=st.pop(); n++; const x=i%W,y=(i/W)|0;
+      for(const [nx,ny] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){ if(nx<0||ny<0||nx>=W||ny>=H)continue; const j=ny*W+nx; if(!keep[j]&&cloth(j)){keep[j]=1;st.push(j);} } }
+    log('A) main garment piece: '+(100*n/(W*H)).toFixed(1)+'% of image (mask '+W+'x'+H+')');
+    show(img,keep,W,H,'A) connected garment');
+  }catch(e){ log('A) ERROR: '+e.message); }
+
+  // B) tap-point model, step by step
+  try{
+    log('B) creating interactive segmenter...');
+    const seg=await T(InteractiveSegmenter.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/interactive_segmenter/magic_touch/float32/1/magic_touch.tflite',delegate:'CPU'},outputCategoryMask:false,outputConfidenceMasks:true}),60000,'magic_touch model');
+    log('B) model ready, segmenting at 0.5,0.6...');
+    const r=await T(Promise.resolve().then(()=>seg.segment(img,{keypoint:{x:0.5,y:0.6}})),60000,'segment');
+    const m=r.confidenceMasks&&r.confidenceMasks[0]; if(!m){ log('B) no confidence mask'); }
+    else{ const f=m.getAsFloat32Array(); const a=new Uint8Array(f.length); let n=0; for(let i=0;i<f.length;i++){ if(f[i]>0.5){a[i]=1;n++;} }
+      log('B) garment '+(100*n/f.length).toFixed(1)+'% (mask '+m.width+'x'+m.height+')'); show(img,a,m.width,m.height,'B) tap-point'); }
+  }catch(e){ log('B) ERROR: '+e.message); }
+  log('DONE');
+}catch(e){ log('ERROR: '+e.message); }
+</script>

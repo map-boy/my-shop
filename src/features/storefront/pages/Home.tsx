@@ -8,6 +8,7 @@ import {
 } from '@/shared/components/HomeSections';
 import { Button, EmptyState } from '@/shared/components/ui';
 import { L10n } from '@/shared/lib/i18n';
+import AdsterraBanner from '@/shared/components/AdsterraBanner';
 
 /**
  * The home page renders whatever sections the administrator has enabled, in the
@@ -30,6 +31,7 @@ const Home: React.FC = () => {
 
   return (
     <>
+      <AdsterraBanner />
       {order.map((key) => sections[key] ?? null)}
 
       {!loading && liveProducts.length === 0 && (

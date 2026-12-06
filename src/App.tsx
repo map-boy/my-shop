@@ -41,6 +41,10 @@ import { L10n } from '@/shared/lib/i18n';
 // The dashboard is loaded on demand - shoppers never download it.
 import { TRY_ON_ENABLED } from '@/features/try-on/flag';
 const TryOnPage = React.lazy(() => import('@/features/try-on/TryOnPage'));
+import { SHOWROOM_ENABLED } from '@/features/showroom/flag';
+const ShowroomPage = React.lazy(() => import('@/features/showroom/ShowroomPage'));
+const Showroom2D = React.lazy(() => import('@/features/showroom/Showroom2D'));
+const ShowroomFx = React.lazy(() => import('@/features/showroom/ShowroomFx'));
 const AdminLogin = React.lazy(() => import('@/features/admin/pages/AdminLogin'));
 const AdminLayout = React.lazy(() => import('@/features/admin/pages/AdminLayout'));
 const Dashboard = React.lazy(() => import('@/features/admin/pages/Dashboard'));
@@ -166,6 +170,9 @@ const App: React.FC = () => (
                 <Route path="/section/:slug" element={<SectionPage />} />
                 <Route path="/product/:slug" element={<ProductDetail />} />
           {TRY_ON_ENABLED && <Route path="/try-on" element={<React.Suspense fallback={null}><TryOnPage /></React.Suspense>} />}
+                {SHOWROOM_ENABLED && <Route path="/showroom" element={<ShowroomPage />} />}
+                {SHOWROOM_ENABLED && <Route path="/showroom2d" element={<Showroom2D />} />}
+                {SHOWROOM_ENABLED && <Route path="/showroomfx" element={<ShowroomFx />} />}
                 <Route path="/categories" element={<Categories />} />
                 <Route path="/cart" element={<Cart />} />
                 <Route path="/checkout" element={<Checkout />} />

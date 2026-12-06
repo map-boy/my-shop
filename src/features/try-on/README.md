@@ -124,3 +124,14 @@ Not done / honest limits:
 - No body-bend/skeleton; no fps measured on a phone; yaw sign unverified.
 - Test needs: stand back so shoulders AND hips are visible, real garment photo (not artwork/flat polygon).
 Next order: 1) real GLB via TripoSR, 2) occlusion proxy, 3) measure fps on phone, 4) skinning for bend.
+
+## MVP definition (try-on)
+Ship when all hold, on a mid-range Android phone, with real Karibu product photos:
+1. Customer taps "Try it on" on a product, camera opens in under 5 s, no height prompt friction.
+2. Garment sits on shoulders/torso, follows walking and stepping closer, 24+ fps.
+3. Head, neck and arms stay in front of the garment (occlusion proxy).
+4. Products without a GLB fall back to the 2D cut-out; nothing raw is ever drawn.
+5. "Take picture" shares the result.
+Current gaps: 2 (fps unmeasured), 3 (not built), mesh quality (single-photo inflate; use TripoSR GLB for top products). Test script: `/try-on?p=x&img=/dev-glb/p1.jpg&glb=/dev-glb/p1.glb`.
+
+Rule for every agent: each update must add something not already documented here and must tick what is done in ml/progress.md (rules at its top).
