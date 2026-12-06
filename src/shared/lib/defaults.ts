@@ -182,6 +182,14 @@ export const DEFAULT_SETTINGS: StoreSettings = {
     pickupPoint: '',
   },
 
+  // Group offer is on (it is the Month 1 task). Repeat and referral rewards
+  // cost margin, so the owner switches them on in Store settings → Offers.
+  offers: {
+    group: { enabled: true, minItems: 5, percent: 10 },
+    repeat: { enabled: false, percent: 5 },
+    referral: { enabled: false, percent: 5 },
+  },
+
   contact: {
     phone: '+250 780 867 473',
     whatsapp: '250780867473',

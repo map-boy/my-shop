@@ -207,7 +207,7 @@ const Legal: React.FC<{ kind: LegalKind }> = ({ kind }) => {
   const trust = settings.trust;
   const promise: string[] = [];
   if (kind === 'shipping-returns' && trust?.enabled) {
-    if (trust.codArea && settings.payments.cod)
+    if (trust.codArea)
       promise.push(`Pay on delivery in ${trust.codArea}: check your order at the door, then pay cash or Mobile Money.`);
     if (trust.guarantee)
       promise.push('Don\u2019t like it, don\u2019t pay: try the item when it arrives. If you do not like it, hand it back to the rider and pay nothing for it.');

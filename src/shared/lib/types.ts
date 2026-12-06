@@ -332,6 +332,19 @@ export interface StoreSettings {
     pickupPoint: string;
   };
 
+  /**
+   * Discounts that make a first and a second order easier. Only the best one
+   * applies. In WhatsApp mode they are written into the order message.
+   */
+  offers: {
+    /** Class, church youth group or sports team ordering together. */
+    group: { enabled: boolean; minItems: number; percent: number };
+    /** Shopper who ordered before on this device. */
+    repeat: { enabled: boolean; percent: number };
+    /** Shopper who came from a friend's invite link (?f=CODE). The friend gets the same on their next order. */
+    referral: { enabled: boolean; percent: number };
+  };
+
   /* Contact & social */
   contact: { phone: string; whatsapp: string; email: string; address: string; hours: string; mapUrl: string };
   social: { facebook: string; instagram: string; twitter: string; tiktok: string; youtube: string; linkedin: string };

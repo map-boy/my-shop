@@ -21,7 +21,7 @@ export function useTrustItems(): TrustItem[] {
   if (!tr?.enabled) return [];
   const out: TrustItem[] = [];
   const area = tr.codArea.trim();
-  if (area && settings.payments.cod) {
+  if (area) {
     out.push({ key: 'cod', title: t('trust.cod', { area }), hint: t('trust.codHint') });
   }
   if (tr.guarantee) {

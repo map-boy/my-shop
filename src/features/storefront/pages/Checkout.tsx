@@ -13,6 +13,8 @@ import { Button, EmptyState, Field, Input, Textarea } from '@/shared/components/
 import type { Coupon, Order } from '@/shared/lib/types';
 import { cn, errorMessage, orderNumber, PLACEHOLDER_IMAGE } from '@/shared/lib/utils';
 import { L10n } from '@/shared/lib/i18n';
+import { bestOffer, markOrdered, myInviteCode } from '@/shared/lib/offers';
+import { useOfferLabel } from '@/shared/components/OffersBox';
 
 interface Form {
   name: string;
@@ -52,11 +54,20 @@ const Checkout: React.FC = () => {
 
   const activeMethod = payment || methods[0]?.id || 'cod';
 
-  const discount = useMemo(() => {
+  const couponDiscount = useMemo(() => {
     if (!coupon) return 0;
     const raw = coupon.type === 'percent' ? (subtotal * coupon.value) / 100 : coupon.value;
     return Math.min(subtotal, Math.max(0, Math.round(raw)));
   }, [coupon, subtotal]);
+
+  // Group / returning / invited offers. Never stacked with a coupon: the
+  // bigger discount wins, so the shop never gives away more than one.
+  const offerLabel = useOfferLabel();
+  const itemCount = lines.reduce((n, l) => n + l.qty, 0);
+  const offer = bestOffer(settings.offers, itemCount);
+  const offerDiscount = offer ? Math.min(subtotal, Math.round((subtotal * offer.percent) / 100)) : 0;
+  const useOffer = offerDiscount > couponDiscount;
+  const discount = useOffer ? offerDiscount : couponDiscount;
 
   const shipping =
     !settings.shipping.enabled ||
@@ -134,14 +145,18 @@ const Checkout: React.FC = () => {
       tax,
       discount,
       total,
-      couponCode: coupon?.code ?? '',
+      couponCode: useOffer ? '' : coupon?.code ?? '',
       agentCode: getRef(),
       customerName: form.name.trim(),
       customerEmail: form.email.trim().toLowerCase(),
       customerPhone: form.phone.trim(),
       address: form.address.trim(),
       city: form.city.trim(),
-      notes: form.notes.trim(),
+      notes: [
+        form.notes.trim(),
+        useOffer && offer ? `${t('offer.line')}: ${offerLabel(offer)} (-${offer.percent}%)` : '',
+        settings.offers?.referral.enabled ? `${t('offer.myCode')}: ${myInviteCode()}` : '',
+      ].filter(Boolean).join('\n'),
       paymentMethod: ({ cod: 'Cash on delivery', momo: 'Mobile Money', bank: 'Bank transfer', card: 'Card' } as Record<string, string>)[activeMethod] ?? activeMethod,
       paymentStatus: 'unpaid',
       status: 'pending',
@@ -152,6 +167,7 @@ const Checkout: React.FC = () => {
 
     try {
       const ref = await addDoc(collection(db, 'orders'), order);
+      markOrdered();
 
       // Best-effort customer record; failure here must not lose the order.
       void setDoc(
@@ -317,7 +333,7 @@ const Checkout: React.FC = () => {
               </div>
               {discount > 0 && (
                 <div className="flex justify-between text-emerald-600">
-                  <dt>{t('x.discount')}</dt>
+                  <dt>{useOffer && offer ? offerLabel(offer) : t('x.discount')}</dt>
                   <dd className="font-semibold">−{money(discount)}</dd>
                 </div>
               )}

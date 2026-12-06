@@ -18,7 +18,7 @@ const TABS: { id: Tab; label: string; icon: React.ComponentType<{ size?: number;
   { id: 'theme', label: 'Look & feel', icon: Palette },
   { id: 'commerce', label: 'Delivery & tax', icon: ShoppingBag },
   { id: 'payments', label: 'Payments', icon: CreditCard },
-  { id: 'trust', label: 'Trust & founder', icon: HandHeart },
+  { id: 'trust', label: 'Trust, offers & founder', icon: HandHeart },
   { id: 'contact', label: 'Contact', icon: Phone },
   { id: 'social', label: 'Social links', icon: Share2 },
   { id: 'footer', label: 'Footer', icon: Globe },
@@ -397,7 +397,7 @@ const AdminSettings: React.FC = () => {
                 <div className="grid gap-5 sm:grid-cols-2">
                   <Field
                     label="Pay on delivery area"
-                    hint="For example Kigali. Empty hides it. Needs Cash on delivery enabled under Payments."
+                    hint="For example Kigali. Empty hides it."
                   >
                     <Input value={draft.trust.codArea} onChange={(e) => setIn('trust', { codArea: e.target.value })} />
                   </Field>
@@ -416,6 +416,48 @@ const AdminSettings: React.FC = () => {
                   label="Don't like it, don't pay"
                   hint="The shopper can try the item at the door and hand it back without paying."
                 />
+              </Panel>
+
+              <Panel
+                title="Offers"
+                description="Only the single best offer applies, never stacked with a coupon. In WhatsApp mode the offer is written into the order message for you to confirm."
+              >
+                <Toggle
+                  checked={draft.offers.group.enabled}
+                  onChange={(v) => setIn('offers', { group: { ...draft.offers.group, enabled: v } })}
+                  label="Group order"
+                  hint="For a class, church youth group or sports team ordering together."
+                />
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Field label="Group: minimum items">
+                    <Input type="number" min={2} value={draft.offers.group.minItems}
+                      onChange={(e) => setIn('offers', { group: { ...draft.offers.group, minItems: Math.max(2, Number(e.target.value) || 2) } })} />
+                  </Field>
+                  <Field label="Group: % off">
+                    <Input type="number" min={0} max={90} value={draft.offers.group.percent}
+                      onChange={(e) => setIn('offers', { group: { ...draft.offers.group, percent: Math.min(90, Math.max(0, Number(e.target.value) || 0)) } })} />
+                  </Field>
+                </div>
+                <Toggle
+                  checked={draft.offers.repeat.enabled}
+                  onChange={(v) => setIn('offers', { repeat: { ...draft.offers.repeat, enabled: v } })}
+                  label="Returning customer discount"
+                  hint="Shown to shoppers who ordered before on the same phone."
+                />
+                <Field label="Returning: % off">
+                  <Input type="number" min={0} max={90} value={draft.offers.repeat.percent}
+                    onChange={(e) => setIn('offers', { repeat: { ...draft.offers.repeat, percent: Math.min(90, Math.max(0, Number(e.target.value) || 0)) } })} />
+                </Field>
+                <Toggle
+                  checked={draft.offers.referral.enabled}
+                  onChange={(v) => setIn('offers', { referral: { ...draft.offers.referral, enabled: v } })}
+                  label="Invite a friend"
+                  hint="Shoppers share a link with their code. The friend gets the discount on the first order; the code in the order message tells you whom to reward next time."
+                />
+                <Field label="Invite: % off (for both)">
+                  <Input type="number" min={0} max={90} value={draft.offers.referral.percent}
+                    onChange={(e) => setIn('offers', { referral: { ...draft.offers.referral, percent: Math.min(90, Math.max(0, Number(e.target.value) || 0)) } })} />
+                </Field>
               </Panel>
 
               <Panel

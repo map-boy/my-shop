@@ -21,6 +21,8 @@ import { cn, discountPercent, PLACEHOLDER_IMAGE } from '@/shared/lib/utils';
 import { useI18n } from '@/shared/lib/i18n';
 import { L10n } from '@/shared/lib/i18n';
 import { recordEvent, relatedProducts } from '@/shared/lib/recommend';
+import { bestOffer, markOrdered, myInviteCode } from '@/shared/lib/offers';
+import OffersBox, { useOfferLabel } from '@/shared/components/OffersBox';
 
 const ProductDetail: React.FC = () => {
   const { slug = '' } = useParams();
@@ -31,6 +33,7 @@ const ProductDetail: React.FC = () => {
   const navigate = useNavigate();
   const { t: tr, tx } = useI18n();
   const trustItems = useTrustItems();
+  const offerLabel = useOfferLabel();
 
   const [qty, setQty] = useState(1);
   const [choices, setChoices] = useState<Record<string, string>>({});
@@ -154,10 +157,13 @@ const ProductDetail: React.FC = () => {
     .join(', ');
   const waNumber = (settings.contact.whatsapp || '').replace(/[^0-9]/g, '');
   const productUrl = window.location.origin + '/product/' + (product.slug || product.id);
+  const offer = bestOffer(settings.offers, qty);
+  const offerText = offer ? `\n${tr('offer.line')}: ${offerLabel(offer)} (-${offer.percent}%)` : '';
+  const inviteText = settings.offers?.referral.enabled ? `\n${tr('offer.myCode')}: ${myInviteCode()}` : '';
   const waText =
     tr('waMessage', { name: product.name, qty, price: money(product.price * qty) }) +
     (variantText ? '\n' + variantText : '') +
-    '\n' + productUrl + (getRef() ? '\nRef: ' + getRef() : '');
+    '\n' + productUrl + (getRef() ? '\nRef: ' + getRef() : '') + offerText + inviteText;
   const waHref = waNumber ? `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}` : '';
   // Cart mode still gets a pre-filled WhatsApp message: many first-time
   // shoppers want to talk to a person before they trust a checkout.
@@ -291,7 +297,7 @@ const ProductDetail: React.FC = () => {
                 </div>
               </div>
               {waHref && (
-                <a href={waHref} onClickCapture={() => { if (!soldOut && !missingChoice) { logAgentLead({ id: product.id, name: product.name, price: product.price, qty }); recordEvent(product.id, 'wa'); } }}
+                <a href={waHref} onClickCapture={() => { if (!soldOut && !missingChoice) { logAgentLead({ id: product.id, name: product.name, price: product.price, qty }); recordEvent(product.id, 'wa'); markOrdered(); } }}
                   target="_blank"
                   rel="noreferrer"
                   onClick={(e) => {
@@ -377,6 +383,13 @@ const ProductDetail: React.FC = () => {
           </button>
 
           <TryOnButton slug={product.slug || product.id} img={product.images?.[0]} />
+
+          <OffersBox
+            product={product}
+            productUrl={productUrl}
+            waNumber={waNumber}
+            extra={getRef() ? '\nRef: ' + getRef() : ''}
+          />
 
           <ul className="mt-9 grid gap-4 border-t border-ink-200 pt-8 sm:grid-cols-3">
             <li className="flex items-start gap-3 text-xs text-ink-600">
