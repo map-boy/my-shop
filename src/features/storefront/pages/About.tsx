@@ -5,12 +5,14 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useStore } from '@/app/context/StoreContext';
 import { Button } from '@/shared/components/ui';
-import { PLACEHOLDER_IMAGE } from '@/shared/lib/utils';
+import { PLACEHOLDER_IMAGE, videoEmbed } from '@/shared/lib/utils';
+import TrustBadges from '@/shared/components/TrustBadges';
 import { L10n } from '@/shared/lib/i18n';
 
 const About: React.FC = () => {
   const { settings, liveProducts, categories } = useStore();
   const { t, tx } = useI18n();
+  const founder = videoEmbed(settings.trust?.founderVideoUrl ?? '');
 
   const stats = [
     { value: `${liveProducts.length}+`, label: t('about.s1') },
@@ -52,6 +54,35 @@ const About: React.FC = () => {
             </div>
           ))}
         </div>
+
+        {founder && (
+          <div className="mt-14">
+            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-accent">{t('trust.founder')}</p>
+            <h2 className="mt-2 font-display text-2xl font-bold text-ink-900 sm:text-3xl">
+              {settings.trust.founderName || t('trust.founderWatch', { store: settings.storeName })}
+            </h2>
+            <div className="mx-auto mt-6 aspect-[9/16] max-h-[640px] w-full max-w-sm overflow-hidden rounded-brand bg-ink-950">
+              {founder.kind === 'file' ? (
+                <video src={founder.src} controls playsInline preload="metadata" className="h-full w-full object-contain" />
+              ) : (
+                <iframe
+                  src={founder.src}
+                  title={t('trust.founder')}
+                  loading="lazy"
+                  allow="encrypted-media; picture-in-picture; fullscreen"
+                  className="h-full w-full border-0"
+                />
+              )}
+            </div>
+            {settings.trust.founderNote && (
+              <p className="mx-auto mt-4 max-w-xl text-center text-[15px] leading-relaxed text-ink-600">
+                {tx(settings.trust.founderNote)}
+              </p>
+            )}
+          </div>
+        )}
+
+        <TrustBadges className="mt-14" />
 
         <div className="mt-14 flex flex-wrap gap-3">
           <Link to="/shop">

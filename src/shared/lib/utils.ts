@@ -123,3 +123,30 @@ export function socialHandle(url: string): string {
     return url;
   }
 }
+
+/**
+ * Turns a YouTube, TikTok or Instagram link into an embeddable iframe URL.
+ * Direct video files come back as { kind: 'file' }. Unknown links return null.
+ */
+export function videoEmbed(url: string): { kind: 'iframe' | 'file'; src: string } | null {
+  const raw = url.trim();
+  if (!raw) return null;
+  if (/\.(mp4|webm|mov)(\?|#|$)/i.test(raw)) return { kind: 'file', src: raw };
+  let u: URL;
+  try { u = new URL(raw); } catch { return null; }
+  const host = u.hostname.replace(/^www\.|^m\./, '');
+  if (host === 'youtu.be') return { kind: 'iframe', src: `https://www.youtube-nocookie.com/embed/${u.pathname.slice(1)}` };
+  if (host.endsWith('youtube.com')) {
+    const id = u.searchParams.get('v') || u.pathname.match(/\/(?:shorts|embed|live)\/([\w-]+)/)?.[1];
+    return id ? { kind: 'iframe', src: `https://www.youtube-nocookie.com/embed/${id}` } : null;
+  }
+  if (host.endsWith('tiktok.com')) {
+    const id = u.pathname.match(/\/video\/(\d+)/)?.[1];
+    return id ? { kind: 'iframe', src: `https://www.tiktok.com/embed/v2/${id}` } : null;
+  }
+  if (host.endsWith('instagram.com')) {
+    const m = u.pathname.match(/\/(p|reel|tv)\/([\w-]+)/);
+    return m ? { kind: 'iframe', src: `https://www.instagram.com/${m[1]}/${m[2]}/embed` } : null;
+  }
+  return null;
+}
