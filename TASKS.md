@@ -12,8 +12,8 @@ The admin opens on the **Tasks** page, which shows the daily routine below.
 - Check photos and stock of the top items
 
 ## Week 1: remove the risk
-- [ ] Pay on delivery for Kigali, shown clearly on every product page
-- [ ] "Don't like it, don't pay" guarantee and a 3-day exchange, written on the site
+- [x] Pay on delivery for Kigali, shown clearly on every product page (16232f0: TrustBadges, area set in Store settings → Trust)
+- [x] "Don't like it, don't pay" guarantee and a 3-day exchange, written on the site (16232f0: product page + Shipping & Returns)
 - [ ] Founder video in Kinyarwanda: who you are, where you work, what Karibu Fit is
 - [ ] Pre-filled WhatsApp message on every product
 - [ ] WhatsApp Business profile: logo, description, catalog
