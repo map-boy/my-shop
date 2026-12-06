@@ -1,4 +1,4 @@
-# Karibu Fit: trust tasks
+﻿# Karibu Fit: trust tasks
 
 Goal: until people know Karibu Fit, the job is not "sell more". It is "be easy to trust".
 The admin opens on the **Tasks** page, which shows the daily routine below.
@@ -23,12 +23,12 @@ The admin opens on the **Tasks** page, which shows the daily routine below.
 - [ ] Collect 10 to 20 real customer photos or reviews (discount in return)
 - [ ] Gift clothes to 5 micro-influencers or campus leaders
 - [ ] One pop-up stand at a university or market
-- [ ] A group-order offer for one class, church youth group or sports team
+- [x] A group-order offer for one class, church youth group or sports team (009f0ec: 10% for 5+ items, WhatsApp group order button; pitching it to a group is still the owner's job)
 - [ ] Weekly try-on live session with Q&A in Kinyarwanda
 
 ## Later: once people know the brand
 - [ ] Agent program: recruit trusted people in each community
-- [ ] Repeat-customer offers and referral rewards
+- [x] Repeat-customer offers and referral rewards (009f0ec: built, off by default; switch on and set % in Store settings → Trust, offers & founder)
 - [x] Push notifications (already built: src/shared/components/PushPrompt.tsx, api/push-send.mjs, /admin/notify)
 - [x] Personalization and recommendations (only worth it with repeat customers) (272eb1f: src/shared/lib/recommend.ts, on-device hybrid recommender + MMR, tests/recommend.test.ts)
 
@@ -38,6 +38,8 @@ The admin opens on the **Tasks** page, which shows the daily routine below.
 - Clicks but no sales: price, reply speed or delivery.
 
 ## Blocked (needs the owner, not code)
+- Month 1 in-person items: collecting customer photos/reviews, gifting clothes to creators, the pop-up stand and the weekly live session need people, not code.
+- Agent program recruitment: the program pages already exist (/agents, /agent, /admin/agents); recruiting people is the owner's job.
 - Founder video in Kinyarwanda: the site slot is ready (5b9f844, About page; paste the link in Store settings → Trust & founder). The video itself must be recorded by the founder.
 - WhatsApp Business profile (logo, description, catalog): done inside the WhatsApp Business app on the shop phone; no API access from the repo.
 - Real address, pickup point, Instagram and TikTok links: the site shows them as soon as they are typed in Store settings → Contact / Social links / Trust & founder. The values are not in the repo.
