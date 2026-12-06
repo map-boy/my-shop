@@ -312,6 +312,26 @@ export interface StoreSettings {
   /** Admin-edited translations: language -> key -> text. Empty string = use the built-in text. */
   translations: Record<string, Record<string, string>>;
 
+  /**
+   * Trust promises shown on every product page, the returns page and the About
+   * page. They exist to make a first purchase from an unknown shop feel safe.
+   */
+  trust: {
+    enabled: boolean;
+    /** Area where cash/MoMo on delivery is offered, e.g. "Kigali". '' hides the badge. */
+    codArea: string;
+    /** "Don't like it, don't pay": the shopper can refuse the item at the door. */
+    guarantee: boolean;
+    /** Days a shopper has to exchange an item. 0 hides the exchange promise. */
+    exchangeDays: number;
+    /** Founder video (YouTube, TikTok, Instagram or a direct MP4) shown on About. */
+    founderVideoUrl: string;
+    founderName: string;
+    founderNote: string;
+    /** Pickup point shown next to the address, e.g. "Kigali Heights, ground floor". */
+    pickupPoint: string;
+  };
+
   /* Contact & social */
   contact: { phone: string; whatsapp: string; email: string; address: string; hours: string; mapUrl: string };
   social: { facebook: string; instagram: string; twitter: string; tiktok: string; youtube: string; linkedin: string };

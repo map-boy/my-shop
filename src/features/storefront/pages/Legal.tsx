@@ -203,7 +203,18 @@ const Rich: React.FC<{ text: string }> = ({ text }) => (
 
 const Legal: React.FC<{ kind: LegalKind }> = ({ kind }) => {
   const { settings, money } = useStore();
-  const doc = DOCS[kind];
+  const base = DOCS[kind];
+  const trust = settings.trust;
+  const promise: string[] = [];
+  if (kind === 'shipping-returns' && trust?.enabled) {
+    if (trust.codArea && settings.payments.cod)
+      promise.push(`Pay on delivery in ${trust.codArea}: check your order at the door, then pay cash or Mobile Money.`);
+    if (trust.guarantee)
+      promise.push('Don\u2019t like it, don\u2019t pay: try the item when it arrives. If you do not like it, hand it back to the rider and pay nothing for it.');
+    if (trust.exchangeDays > 0)
+      promise.push(`${trust.exchangeDays}-day exchange: wrong size or colour? Exchange it within ${trust.exchangeDays} days of delivery, unworn and with its tags. Contact us on {phone} to arrange it.`);
+  }
+  const doc = promise.length ? { ...base, blocks: [{ h: 'Our promise', ul: promise }, ...base.blocks] } : base;
 
   const fill = (s: string) =>
     s

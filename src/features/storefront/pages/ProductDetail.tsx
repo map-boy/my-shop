@@ -13,6 +13,7 @@ import { useCart } from '@/app/context/CartContext';
 import { useToast } from '@/app/context/ToastContext';
 import ProductCard from '@/shared/components/ProductCard';
 import ProductGallery from '@/shared/components/ProductGallery';
+import TrustBadges, { useTrustItems } from '@/shared/components/TrustBadges';
 import { TryOnButton } from '@/features/try-on';
 import { Badge, Button, PageLoader, SectionHeading } from '@/shared/components/ui';
 import type { Product } from '@/shared/lib/types';
@@ -28,6 +29,7 @@ const ProductDetail: React.FC = () => {
   const toast = useToast();
   const navigate = useNavigate();
   const { t: tr, tx } = useI18n();
+  const trustItems = useTrustItems();
 
   const [qty, setQty] = useState(1);
   const [choices, setChoices] = useState<Record<string, string>>({});
@@ -227,6 +229,8 @@ const ProductDetail: React.FC = () => {
             )}
           </div>
 
+          <TrustBadges className="mt-6" />
+
           {product.shortDescription && (
             <p className="mt-6 text-[15px] leading-relaxed text-ink-600">{tx(product.shortDescription)}</p>
           )}
@@ -402,6 +406,9 @@ const ProductDetail: React.FC = () => {
                   ? tr('pd.deliveryFree', { amount: money(settings.shipping.freeOver), fee: money(settings.shipping.flatRate) })
                   : tr('pd.deliveryFlat', { fee: money(settings.shipping.flatRate) })}
               </p>
+              {trustItems.map((it) => (
+                <p key={it.key}><strong className="text-ink-900">{it.title}.</strong> {it.hint}</p>
+              ))}
               <p>{tr('pd.returnNote')}</p>
             </div>
           )}

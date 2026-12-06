@@ -5,6 +5,7 @@ import { PAGES } from '@/shared/lib/i18n-pages';
 import { SEED } from '@/shared/lib/i18n-seed';
 import { SEED_UI } from '@/shared/lib/i18n-seed-ui';
 import { SECT } from '@/shared/lib/i18n-sections';
+import { TRUST } from '@/shared/lib/i18n-trust';
 import { setDateLocale } from '@/shared/lib/utils';
 import { useStore } from '@/app/context/StoreContext';
 import { doc, onSnapshot } from 'firebase/firestore';
@@ -66,10 +67,10 @@ const rw: Dict = {
 };
 
 export const DICT: Record<Lang, Dict> = {
-  en: { ...en, ...EXTRA.en, ...MORE.en, ...PAGES.en, ...SECT.en },
-  fr: { ...fr, ...EXTRA.fr, ...MORE.fr, ...PAGES.fr, ...SECT.fr },
-  ar: { ...ar, ...EXTRA.ar, ...MORE.ar, ...PAGES.ar, ...SECT.ar },
-  rw: { ...rw, ...EXTRA.rw, ...MORE.rw, ...PAGES.rw, ...SECT.rw },
+  en: { ...en, ...EXTRA.en, ...MORE.en, ...PAGES.en, ...SECT.en, ...TRUST.en },
+  fr: { ...fr, ...EXTRA.fr, ...MORE.fr, ...PAGES.fr, ...SECT.fr, ...TRUST.fr },
+  ar: { ...ar, ...EXTRA.ar, ...MORE.ar, ...PAGES.ar, ...SECT.ar, ...TRUST.ar },
+  rw: { ...rw, ...EXTRA.rw, ...MORE.rw, ...PAGES.rw, ...SECT.rw, ...TRUST.rw },
 };
 
 const REV_EN: Record<string, string> = Object.create(null);

@@ -1,7 +1,7 @@
 // FILE: src/pages/admin/AdminSettings.tsx
 import React, { useState } from 'react';
 import {
-  CreditCard, Globe, Languages, Palette, Phone, Search as SearchIcon, Share2, ShoppingBag, Store, TriangleAlert, Truck,
+  CreditCard, Globe, HandHeart, Languages, Palette, Phone, Search as SearchIcon, Share2, ShoppingBag, Store, TriangleAlert, Truck,
 } from 'lucide-react';
 import { useSettingsDraft } from '@/shared/hooks/useSettingsDraft';
 import { useStore } from '@/app/context/StoreContext';
@@ -11,13 +11,14 @@ import TranslationsPanel from '@/features/admin/pages/TranslationsPanel';
 import { Field, Input, Select, Textarea, Toggle } from '@/shared/components/ui';
 import { cn } from '@/shared/lib/utils';
 
-type Tab = 'identity' | 'theme' | 'commerce' | 'payments' | 'contact' | 'social' | 'footer' | 'seo' | 'languages' | 'advanced';
+type Tab = 'identity' | 'theme' | 'commerce' | 'payments' | 'trust' | 'contact' | 'social' | 'footer' | 'seo' | 'languages' | 'advanced';
 
 const TABS: { id: Tab; label: string; icon: React.ComponentType<{ size?: number; className?: string }> }[] = [
   { id: 'identity', label: 'Store identity', icon: Store },
   { id: 'theme', label: 'Look & feel', icon: Palette },
   { id: 'commerce', label: 'Delivery & tax', icon: ShoppingBag },
   { id: 'payments', label: 'Payments', icon: CreditCard },
+  { id: 'trust', label: 'Trust & founder', icon: HandHeart },
   { id: 'contact', label: 'Contact', icon: Phone },
   { id: 'social', label: 'Social links', icon: Share2 },
   { id: 'footer', label: 'Footer', icon: Globe },
@@ -379,6 +380,72 @@ const AdminSettings: React.FC = () => {
                 />
               </Field>
             </Panel>
+          )}
+
+          {tab === 'trust' && (
+            <>
+              <Panel
+                title="Trust promises"
+                description="Shown on every product page and on Shipping & Returns. A stranger buys from an unknown shop only when the risk is gone."
+              >
+                <Toggle
+                  checked={draft.trust.enabled}
+                  onChange={(v) => setIn('trust', { enabled: v })}
+                  label="Show the promise box"
+                  hint="Turn off to hide all three promises at once."
+                />
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Field
+                    label="Pay on delivery area"
+                    hint="For example Kigali. Empty hides it. Needs Cash on delivery enabled under Payments."
+                  >
+                    <Input value={draft.trust.codArea} onChange={(e) => setIn('trust', { codArea: e.target.value })} />
+                  </Field>
+                  <Field label="Exchange window (days)" hint="0 hides the exchange promise.">
+                    <Input
+                      type="number"
+                      min={0}
+                      value={draft.trust.exchangeDays}
+                      onChange={(e) => setIn('trust', { exchangeDays: Math.max(0, Number(e.target.value) || 0) })}
+                    />
+                  </Field>
+                </div>
+                <Toggle
+                  checked={draft.trust.guarantee}
+                  onChange={(v) => setIn('trust', { guarantee: v })}
+                  label="Don't like it, don't pay"
+                  hint="The shopper can try the item at the door and hand it back without paying."
+                />
+              </Panel>
+
+              <Panel
+                title="Founder video"
+                description="A short video in Kinyarwanda: who you are, where you work, what the shop is. Shown on the About page."
+              >
+                <Field label="Video link" hint="YouTube, TikTok or Instagram link, or a direct .mp4 file. Empty hides the section.">
+                  <Input
+                    value={draft.trust.founderVideoUrl}
+                    onChange={(e) => setIn('trust', { founderVideoUrl: e.target.value })}
+                    placeholder="https://www.youtube.com/watch?v=..."
+                  />
+                </Field>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Field label="Founder name">
+                    <Input value={draft.trust.founderName} onChange={(e) => setIn('trust', { founderName: e.target.value })} />
+                  </Field>
+                  <Field label="Pickup point" hint="Shown in the footer and on Contact, next to the address.">
+                    <Input value={draft.trust.pickupPoint} onChange={(e) => setIn('trust', { pickupPoint: e.target.value })} />
+                  </Field>
+                </div>
+                <Field label="Short note under the video">
+                  <Textarea
+                    rows={3}
+                    value={draft.trust.founderNote}
+                    onChange={(e) => setIn('trust', { founderNote: e.target.value })}
+                  />
+                </Field>
+              </Panel>
+            </>
           )}
 
           {tab === 'contact' && (

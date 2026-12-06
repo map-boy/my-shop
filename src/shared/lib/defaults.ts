@@ -171,6 +171,17 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   whatsappOnly: true,
   translations: {},
 
+  trust: {
+    enabled: true,
+    codArea: 'Kigali',
+    guarantee: true,
+    exchangeDays: 3,
+    founderVideoUrl: '',
+    founderName: '',
+    founderNote: '',
+    pickupPoint: '',
+  },
+
   contact: {
     phone: '+250 780 867 473',
     whatsapp: '250780867473',
